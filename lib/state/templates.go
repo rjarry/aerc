@@ -795,7 +795,7 @@ func (d *templateData) ensureSignatureDelimiter(signature []byte) []byte {
 		}
 	}
 	// signature does not contain standard delimiter, prepend one
-	sig := "\n\n-- \n" + strings.TrimLeft(string(signature), " \t\r\n")
+	sig := "-- \n" + strings.TrimLeft(string(signature), " \t\r\n")
 	return []byte(sig)
 }
 
