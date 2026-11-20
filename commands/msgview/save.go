@@ -195,10 +195,22 @@ func isAbsPath(path string) bool {
 // if that fails it will fallback to a generated one based on the date
 func generateFilename(part *models.BodyStructure) string {
 	filename := part.FileName()
-	// Some MUAs send attachments with names like /some/stupid/idea/happy.jpeg
-	// Assuming non hostile intent it does make sense to use just the last
-	// portion of the pathname as the filename for saving it.
-	filename = filename[strings.LastIndex(filename, "/")+1:]
+
+	// Replace path separators with underscores can avoid truncation of
+	// filenames containing slashes like (e.g. dd/mm/yyyy dates)
+	//
+	// Replace / and \ with underscores. Filenames from mail parts are not
+	// interpreted as filesystem paths. Even if a broken MUA sends a full
+	// path like /some/stupid/idea/happy.jpeg, we escape rather than
+	// silently truncating it. This preserves the full name and makes the
+	// malformed attachment obvious to the user.
+	filename = strings.Map(func(r rune) rune {
+		if r == '/' || r == '\\' {
+			return '_'
+		}
+		return r
+	}, filename)
+
 	switch filename {
 	case "", ".", "..":
 		timestamp := time.Now().Format("2006-01-02-150405")
