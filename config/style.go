@@ -11,8 +11,8 @@ import (
 
 	"git.sr.ht/~rjarry/aerc/lib/xdg"
 	"github.com/emersion/go-message/mail"
-	"github.com/go-ini/ini"
 	"go.rockorager.dev/vaxis"
+	"gopkg.in/ini.v1"
 )
 
 type StyleObject int32

@@ -5,7 +5,7 @@ import (
 	"sync/atomic"
 
 	"git.sr.ht/~rjarry/aerc/lib/log"
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 type Opener struct {

@@ -18,7 +18,7 @@ import (
 	"git.sr.ht/~rjarry/aerc/lib/log"
 	"git.sr.ht/~rjarry/aerc/lib/xdg"
 	"github.com/emersion/go-message/mail"
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 var (

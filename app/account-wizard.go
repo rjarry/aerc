@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/emersion/go-message/mail"
-	"github.com/go-ini/ini"
 	"golang.org/x/sys/unix"
+	"gopkg.in/ini.v1"
 
 	"git.sr.ht/~rjarry/aerc/config"
 	"git.sr.ht/~rjarry/aerc/lib/autoconfig"

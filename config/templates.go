@@ -8,7 +8,7 @@ import (
 	"git.sr.ht/~rjarry/aerc/lib/templates"
 	"git.sr.ht/~rjarry/aerc/models"
 	"github.com/emersion/go-message/mail"
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 type TemplateConfig struct {

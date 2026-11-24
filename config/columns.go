@@ -9,7 +9,7 @@ import (
 	"text/template"
 
 	"git.sr.ht/~rjarry/aerc/lib/templates"
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 type ColumnFlags uint32

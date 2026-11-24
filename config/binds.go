@@ -14,8 +14,8 @@ import (
 	"unicode/utf8"
 
 	"git.sr.ht/~rjarry/aerc/lib/log"
-	"github.com/go-ini/ini"
 	"go.rockorager.dev/vaxis"
+	"gopkg.in/ini.v1"
 )
 
 type BindingConfig struct {

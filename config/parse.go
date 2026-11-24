@@ -8,7 +8,7 @@ import (
 
 	"git.sr.ht/~rjarry/aerc/lib/templates"
 	"github.com/emersion/go-message/mail"
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 func MapToStruct(s *ini.Section, v any, useDefaults bool) error {

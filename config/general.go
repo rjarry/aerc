@@ -10,8 +10,8 @@ import (
 
 	"git.sr.ht/~rjarry/aerc/lib/log"
 	"git.sr.ht/~rjarry/aerc/lib/xdg"
-	"github.com/go-ini/ini"
 	"github.com/mattn/go-isatty"
+	"gopkg.in/ini.v1"
 )
 
 type GeneralConfig struct {

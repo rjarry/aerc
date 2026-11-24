@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 func ParseFolderMap(r io.Reader) (map[string]string, []string, error) {

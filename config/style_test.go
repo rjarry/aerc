@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/emersion/go-message/mail"
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 const multiHeaderStyleset string = `

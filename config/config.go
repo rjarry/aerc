@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"git.sr.ht/~rjarry/aerc/lib/xdg"
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 func installTemplate(root, name string) error {

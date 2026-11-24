@@ -1,7 +1,7 @@
 ---
-image: alpine/3.23
+image: alpine/3.24
 packages:
-  - go  # 1.25
+  - go  # 1.26
   - gnupg
   - notmuch-dev
   - scdoc
