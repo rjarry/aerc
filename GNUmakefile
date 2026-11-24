@@ -36,7 +36,6 @@ man7 = $(subst .scd,,$(notdir $(wildcard doc/*.7.scd)))
 docs = $(man1) $(man5) $(man7)
 cfilters = $(subst .c,,$(notdir $(wildcard filters/*.c)))
 filters = $(filter-out filters/vectors filters/test.sh filters/%.c,$(wildcard filters/*))
-gofumpt_tag = v0.7.0
 
 # Dependencies are added dynamically to the "all" rule with macros
 .PHONY: all
@@ -52,26 +51,31 @@ dev:
 	$(MAKE) --no-print-directory aerc BUILD_OPTS="-trimpath -race"
 	GORACE="log_path=race.log strip_path_prefix=git.sr.ht/~rjarry/aerc/" GOTRACEBACK=crash ./aerc
 
+# CI tooling lives in its own module (contrib/go.mod) to keep it out of the
+# main go.mod. To update a tool version:
+#   cd contrib && go get -tool <module>@<version> && go mod tidy
+GO_TOOL = $(GO) tool -modfile=contrib/go.mod
+
 .PHONY: fmt
 fmt:
-	$(GO) run mvdan.cc/gofumpt@$(gofumpt_tag) -w .
+	$(GO_TOOL) gofumpt -w .
 
 .PHONY: lint
 lint:
 	@contrib/check-whitespace `git ls-files ':!:filters/vectors' ':!:lib/jwz/testdata'` && \
 		echo white space ok.
 	@contrib/check-docs && echo docs ok.
-	@$(GO) run mvdan.cc/gofumpt@$(gofumpt_tag) -d . | grep ^ \
+	@$(GO_TOOL) gofumpt -d . | grep ^ \
 		&& echo The above files need to be formatted, please run make fmt && exit 1 \
 		|| echo all files formatted.
 	codespell *
-	$(GO) run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.13.2 run \
+	$(GO_TOOL) golangci-lint run \
 		$$(echo $(GOFLAGS) | sed s/-tags=/--build-tags=/)
-	$(GO) run $(GOFLAGS) contrib/linters.go ./...
+	$(GO) run -modfile=contrib/go.mod $(GOFLAGS) contrib/linters.go ./...
 
 .PHONY: vulncheck
 vulncheck:
-	$(GO) run golang.org/x/vuln/cmd/govulncheck@latest ./...
+	$(GO_TOOL) govulncheck ./...
 
 .PHONY: tests
 tests: $(cfilters)
