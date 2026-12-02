@@ -3,6 +3,53 @@
 All notable changes to aerc will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.22.1](https://git.sr.ht/~rjarry/aerc/refs/0.22.1) - 2026-12-02
+
+### Added
+
+- Hooks are now also searched in `${XDG_CONFIG_HOME:-~/.config}/aerc/hooks`,
+  `~/.local/libexec/aerc/hooks`, `${XDG_DATA_HOME:-~/.local/share}/aerc/hooks`,
+  `$PREFIX/libexec/aerc/hooks`, `$PREFIX/share/aerc/hooks`,
+  `/usr/libexec/aerc/hooks`, `/usr/share/aerc/hooks`.
+
+### Fixed
+
+- Clean up hook execution documentation.
+- The COLUMNS shell variable is now consistently available for use in filters.
+  This was a regression in 0.22.0.
+- Allow any character in the name of a notmuch profile.
+- Messages are displayed immediately when manually checking a maildir mailbox.
+- Fix wrap filter when `LANG` or `LC_ALL` are unset. Previously it would error
+  out.
+- Folders are no longer created in aerc's current working directory when using
+  `copy-to` or `:archive`.
+- New messages are detected again on macOS without reopening the folder.
+- Flag changes through `:flag` et. al. are now correctly reflected in the UI
+  again for non-IMAP backends.
+- Messages in the `notmuch` backend now update immediately when they are read
+  or when their tags change, instead of keeping their previous appearance until
+  aerc is restarted.
+- Repeated reconnection failures will no longer cause aerc to start spinning
+  the CPU.
+- Flag changes are now correctly reflected with IMAP servers that omit the UID
+  in STORE responses, such as Microsoft Exchange.
+- Fix a crash of the notmuch backend when the database is modified while
+  building threads.
+- Unread messages are now be marked as such correctly again with the IMAP
+  backend and enabled header cache.
+- Fix file change notifications on macOS with FSEvents.
+- Save attachments with slashes in their names without truncation.
+
+### Changed
+
+- A hard maximum of one day is now enforced for reconnection attempt delay,
+  setting reconnect-maxwait to a higher value thus has no effect.
+
+### Closed Tickets
+
+- [#354: `copy-to` creates new folder in cwd](https://todo.sr.ht/~rjarry/aerc/354)
+- [#359: Attachments whose names contain a slash are truncated when saved](https://todo.sr.ht/~rjarry/aerc/359)
+
 ## [0.22.0](https://git.sr.ht/~rjarry/aerc/refs/0.22.0) - 2026-07-28
 
 ### Added
