@@ -86,7 +86,11 @@ func (m Mark) Execute(args []string) error {
 			log.Errorf("failed to retrieve selected message: %v", err)
 			return
 		}
-		yield(selected.Uid)
+		for _, uid := range commands.ExpandFoldedThreads(h.msgProvider, []models.UID{selected.Uid}) {
+			if !yield(uid) {
+				return
+			}
+		}
 	}
 
 	switch {

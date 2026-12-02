@@ -173,17 +173,17 @@ func MarkedOrSelected(pm app.ProvidesMessages) ([]models.UID, error) {
 		return nil, err
 	}
 	if len(marked) > 0 {
-		marked = expandFoldedThreads(pm, marked)
+		marked = ExpandFoldedThreads(pm, marked)
 		return marked, nil
 	}
 	msg, err := pm.SelectedMessage()
 	if err != nil {
 		return nil, err
 	}
-	return expandFoldedThreads(pm, []models.UID{msg.Uid}), nil
+	return ExpandFoldedThreads(pm, []models.UID{msg.Uid}), nil
 }
 
-func expandFoldedThreads(pm app.ProvidesMessages, uids []models.UID) []models.UID {
+func ExpandFoldedThreads(pm app.ProvidesMessages, uids []models.UID) []models.UID {
 	store := pm.Store()
 	if store == nil {
 		return uids
